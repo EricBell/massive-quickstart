@@ -1,4 +1,6 @@
+import json
 import os
+from dataclasses import asdict
 from dotenv import load_dotenv
 from massive import RESTClient
 
@@ -11,10 +13,10 @@ def main():
 
     # List Aggregates (Bars)
     aggs = []
-    for a in client.list_aggs(ticker=ticker, multiplier=1, timespan="minute", from_="2025-01-01", to="2025-01-02", limit=50000):
+    for a in client.list_aggs(ticker=ticker, multiplier=15, timespan="minute", from_="2025-01-01", to="2025-01-02", limit=50000):
         aggs.append(a)
 
-    print(aggs)
+    print(json.dumps([asdict(a) for a in aggs], indent=2))
 
     # Get Last Trade (requires paid plan)
     # trade = client.get_last_trade(ticker=ticker)
